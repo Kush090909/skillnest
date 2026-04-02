@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Welcome Back 👋</h2>
+    <p style="text-align:center; color:#888; margin-bottom:1.5rem;">
+        Login to continue learning
+    </p>
+
+    <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter your username">
+    </div>
+
+    <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+    </div>
+
+    <button class="form-btn" onclick="loginUser()">Login</button>
+
+    <p id="error-msg" class="error-msg"></p>
+
+    <p style="text-align:center; margin-top:1.5rem; color:#888;">
+        Don't have an account? 
+        <a href="/register/" style="color:#6c63ff; font-weight:600;">Register</a>
+    </p>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    async function loginUser() {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const errorMsg = document.getElementById('error-msg');
+
+        if (!username || !password) {
+            errorMsg.textContent = 'Please fill in all fields';
+            return;
+        }
+
+        const response = await apiFetch('/auth/login/', 'POST', { username, password });
+        const data = await response.json();
+
+        if (response.ok) {
+            localStorage.setItem('access_token', data.access);
+            localStorage.setItem('refresh_token', data.refresh);
+
+            const payload = JSON.parse(atob(data.access.split('.')[1]));
+            console.log(payload); 
+
+            window.location.href = '/dashboard/';
+        } else {
+            errorMsg.textContent = 'Invalid username or password';
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="max-width:900px; margin:3rem auto; padding:0 2rem;">
+    <h1 style="font-size:2rem; margin-bottom:0.3rem;">My Dashboard</h1>
+    <p style="color:#888; margin-bottom:2rem;">Your enrolled courses</p>
+
+    <div class="grid" id="enrolled-courses">
+        <p style="color:#888;">Loading your courses...</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    if (!localStorage.getItem('access_token')) {
+        window.location.href = '/login/';
+    }
+
+    async function loadDashboard() {
+        const response = await apiFetch('/enrollments/');
+        
+        if (response.status === 401) {
+            window.location.href = '/login/';
+            return;
+        }
+
+        const enrollments = await response.json();
+        const container = document.getElementById('enrolled-courses');
+
+        if (enrollments.length === 0) {
+            container.innerHTML = `
+                <div style="text-align:center; padding:3rem; grid-column:1/-1;">
+                    <div style="font-size:3rem;">📭</div>
+                    <h3 style="margin:1rem 0 0.5rem;">No courses yet</h3>
+                    <p style="color:#888; margin-bottom:1.5rem;">
+                        You haven't enrolled in any courses yet.
+                    </p>
+                    <a href="/courses/" class="btn-primary">Browse Courses</a>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = enrollments.map(enrollment => `
+            <div class="card">
+                <div style="font-size:2rem; margin-bottom:0.8rem;">📚</div>
+                <h3 style="margin-bottom:0.5rem;">${enrollment.course_detail.title}</h3>
+                <p style="color:#888; font-size:0.9rem;">
+                    👨‍🏫 ${enrollment.course_detail.instructor}
+                </p>
+                <p style="color:#888; font-size:0.9rem; margin-bottom:1rem;">
+                    ⏱ ${enrollment.course_detail.duration}
+                </p>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:0.85rem; color:#888;">
+                        Enrolled on ${new Date(enrollment.enrolled_at).toLocaleDateString()}
+                    </span>
+                    <button 
+                        onclick="unenroll(${enrollment.id}, this)" 
+                        class="btn-outline"
+                        style="font-size:0.85rem; padding:0.4rem 0.8rem;">
+                        Unenroll
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    async function unenroll(enrollmentId, btn) {
+        if (!confirm('Are you sure you want to unenroll?')) return;
+        
+        const response = await apiFetch(`/enrollments/${enrollmentId}/`, 'DELETE');
+        if (response.ok) {
+            loadDashboard();  
+        }
+    }
+
+    loadDashboard();
+</script>
+{% endblock %}

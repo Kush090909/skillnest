@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="max-width:800px; margin:3rem auto; padding:0 2rem;">
+    <div id="course-detail">
+        <p style="text-align:center; color:#888;">Loading...</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const courseId = "{{ course_id }}";
+
+    async function loadCourseDetail() {
+        const response = await apiFetch(`/courses/${courseId}/`);
+        const course = await response.json();
+        const token = localStorage.getItem('access_token');
+
+        document.getElementById('course-detail').innerHTML = `
+            <a href="/courses/" style="color:#6c63ff; text-decoration:none;">← Back to Courses</a>
+            <div class="card" style="margin-top:1.5rem;">
+                <div style="font-size:3rem; margin-bottom:1rem;">📚</div>
+                <h1 style="font-size:2rem; margin-bottom:0.5rem;">${course.title}</h1>
+                <p style="color:#888; margin-bottom:0.3rem;">👨‍🏫 ${course.instructor}</p>
+                <p style="color:#888; margin-bottom:1.5rem;">⏱ ${course.duration}</p>
+                <p style="color:#555; line-height:1.7; margin-bottom:1.5rem;">${course.description}</p>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:1.5rem; font-weight:700; color:#6c63ff;">₹${course.price}</span>
+                    ${token ? 
+                        `<button class="btn-primary" onclick="enrollCourse(${course.id})" 
+                            style="font-size:1rem; padding:0.8rem 2rem;">
+                            Enroll Now
+                        </button>` 
+                        : 
+                        `<a href="/login/" class="btn-primary" 
+                            style="font-size:1rem; padding:0.8rem 2rem;">
+                            Login to Enroll
+                        </a>`
+                    }
+                </div>
+                <p id="enroll-msg" style="margin-top:1rem; text-align:center;"></p>
+            </div>
+        `;
+    }
+
+    async function enrollCourse(courseId) {
+        const response = await apiFetch('/enrollments/', 'POST', { course: courseId });
+        const data = await response.json();
+        const msg = document.getElementById('enroll-msg');
+
+        if (response.ok) {
+            msg.style.color = 'green';
+            msg.textContent = '✅ Enrolled successfully! Go to dashboard to see your courses.';
+        } else {
+            msg.style.color = 'red';
+            msg.textContent = data.error || 'Already enrolled in this course.';
+        }
+    }
+
+    loadCourseDetail();
+</script>
+{% endblock %}

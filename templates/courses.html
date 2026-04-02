@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="padding:2rem;">
+    <h1 style="text-align:center; font-size:2rem; margin-bottom:0.5rem;">All Courses</h1>
+    <p style="text-align:center; color:#888; margin-bottom:2rem;">
+        Expand your skills with our expert-led courses
+    </p>
+
+    <div style="max-width:500px; margin:0 auto 2rem; display:flex; gap:1rem;">
+        <input 
+            type="text" 
+            id="search-input"
+            placeholder="Search courses..." 
+            oninput="filterCourses()"
+            style="flex:1; padding:0.75rem 1rem; border:2px solid #e0e0e0; 
+                   border-radius:8px; font-size:1rem; outline:none;"
+        >
+    </div>
+
+    <div class="grid" id="courses-grid">
+        <p style="text-align:center; color:#888;">Loading courses...</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let allCourses = [];  
+
+    async function loadCourses() {
+        const response = await apiFetch('/courses/');
+        allCourses = await response.json();
+        renderCourses(allCourses);
+    }
+
+    function renderCourses(courses) {
+        const grid = document.getElementById('courses-grid');
+
+        if (courses.length === 0) {
+            grid.innerHTML = '<p style="text-align:center; color:#888;">No courses found.</p>';
+            return;
+        }
+
+        grid.innerHTML = courses.map(course => `
+            <div class="card">
+                <div style="font-size:2rem; margin-bottom:0.8rem;">📚</div>
+                <h3 style="margin-bottom:0.5rem;">${course.title}</h3>
+                <p style="color:#888; font-size:0.9rem; margin-bottom:0.3rem;">
+                    👨‍🏫 ${course.instructor}
+                </p>
+                <p style="color:#888; font-size:0.9rem; margin-bottom:0.8rem;">
+                    ⏱ ${course.duration}
+                </p>
+                <p style="color:#555; font-size:0.9rem; margin-bottom:1rem;">
+                    ${course.description.substring(0, 120)}...
+                </p>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:700; color:#6c63ff; font-size:1.1rem;">
+                        ₹${course.price}
+                    </span>
+                    <a href="/courses/${course.id}/" class="btn-primary">View Details</a>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function filterCourses() {
+        const query = document.getElementById('search-input').value.toLowerCase();
+        const filtered = allCourses.filter(course =>
+            course.title.toLowerCase().includes(query) ||
+            course.instructor.toLowerCase().includes(query)
+        );
+        renderCourses(filtered);
+    }
+
+    loadCourses();
+</script>
+{% endblock %}

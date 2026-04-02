@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillNest</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="/">⚡ SkillNest</a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/courses/">Courses</a>
+
+            <span id="nav-auth-links">
+                <a href="/login/" class="btn-outline">Login</a>
+                <a href="/register/" class="btn-primary">Register</a>
+            </span>
+
+            <span id="nav-user-links" style="display:none;">
+                <a href="/dashboard/">Dashboard</a>
+                <a href="#" id="admin-link" style="display:none;">Admin</a>
+                <a href="#" onclick="logout()" class="btn-outline">Logout</a>
+            </span>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 SkillNest. All rights reserved.</p>
+    </footer>
+
+    <script src="{% static 'js/api.js' %}"></script>
+    {% block scripts %}
+    {% endblock %}
+
+    <script>
+        const token = localStorage.getItem('access_token');
+        if (token) {
+            document.getElementById('nav-auth-links').style.display = 'none';
+            document.getElementById('nav-user-links').style.display = 'inline-flex';
+
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                if (payload.role === 'admin') {
+                    const adminLink = document.getElementById('admin-link');
+                    adminLink.style.display = 'inline';
+                    adminLink.href = '/admin-dashboard/';
+                }
+            } catch(e) {}
+        }
+
+        function logout() {
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('refresh_token');
+            window.location.href = '/';
+        }
+    </script>
+
+</body>
+</html>

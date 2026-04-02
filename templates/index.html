@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Learn New Skills <span style="color:#6c63ff">Online</span></h1>
+    <p>Discover short courses and workshops designed to help you grow faster.</p>
+    <div style="display:flex; gap:1rem; justify-content:center;">
+        <a href="/courses/" class="btn-primary" style="font-size:1.1rem; padding:0.8rem 2rem;">
+            Browse Courses
+        </a>
+        <a href="/register/" class="btn-outline" style="font-size:1.1rem; padding:0.8rem 2rem;">
+            Get Started
+        </a>
+    </div>
+</section>
+
+<section style="padding:4rem 2rem; text-align:center;">
+    <h2 style="font-size:2rem; margin-bottom:0.5rem;">Why SkillNest?</h2>
+    <p style="color:#888; margin-bottom:3rem;">Everything you need to level up your skills</p>
+
+    <div class="grid" style="max-width:900px; margin:0 auto;">
+        <div class="card" style="text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🎯</div>
+            <h3>Focused Learning</h3>
+            <p style="color:#888; margin-top:0.5rem;">Short, practical courses that respect your time.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🏆</div>
+            <h3>Expert Instructors</h3>
+            <p style="color:#888; margin-top:0.5rem;">Learn from industry professionals.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">📱</div>
+            <h3>Learn Anywhere</h3>
+            <p style="color:#888; margin-top:0.5rem;">Access your courses from any device.</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding:2rem 2rem 4rem;">
+    <h2 style="text-align:center; font-size:2rem; margin-bottom:0.5rem;">Featured Courses</h2>
+    <p style="text-align:center; color:#888; margin-bottom:2rem;">Handpicked courses to get you started</p>
+
+    <div class="grid" id="featured-courses">
+        <p style="text-align:center; color:#888;">Loading courses...</p>
+    </div>
+
+    <div style="text-align:center; margin-top:2rem;">
+        <a href="/courses/" class="btn-primary">View All Courses</a>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    async function loadFeaturedCourses() {
+        const response = await apiFetch('/courses/');
+        const courses = await response.json();
+
+        const container = document.getElementById('featured-courses');
+
+        if (courses.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color:#888;">No courses yet. Check back soon!</p>';
+            return;
+        }
+
+        container.innerHTML = courses.slice(0, 3).map(course => `
+            <div class="card">
+                <div style="font-size:2rem; margin-bottom:0.8rem;">📚</div>
+                <h3>${course.title}</h3>
+                <p style="color:#888; margin:0.5rem 0;">${course.instructor}</p>
+                <p style="color:#555; font-size:0.9rem; margin-bottom:1rem;">
+                    ${course.description.substring(0, 100)}...
+                </p>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:700; color:#6c63ff;">₹${course.price}</span>
+                    <a href="/courses/${course.id}/" class="btn-primary">View Course</a>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    loadFeaturedCourses();
+</script>
+{% endblock %}
