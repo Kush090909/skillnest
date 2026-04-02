@@ -59,11 +59,13 @@
             } catch(e) {}
         }
 
-        function logout() {
-            localStorage.removeItem('access_token');
-            localStorage.removeItem('refresh_token');
-            window.location.href = '/';
-        }
+        async function logout() {
+    const refresh = localStorage.getItem('refresh_token');
+    await apiFetch('/auth/logout/', 'POST', { refresh });
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
+    window.location.href = '/';
+}
     </script>
 
 </body>
