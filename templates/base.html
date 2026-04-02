@@ -17,7 +17,7 @@
             <a href="/">Home</a>
             <a href="/courses/">Courses</a>
 
-            <span id="nav-auth-links">
+            <span id="nav-auth-links" style="display:inline-flex; align-items:center; gap:1rem;">
                 <a href="/login/" class="btn-outline">Login</a>
                 <a href="/register/" class="btn-primary">Register</a>
             </span>
@@ -47,25 +47,27 @@
         const token = localStorage.getItem('access_token');
         if (token) {
             document.getElementById('nav-auth-links').style.display = 'none';
-            document.getElementById('nav-user-links').style.display = 'inline-flex';
+            document.getElementById('nav-user-links').style.cssText = 
+                'display:inline-flex; align-items:center; gap:1rem;';
 
             try {
                 const payload = JSON.parse(atob(token.split('.')[1]));
                 if (payload.role === 'admin') {
                     const adminLink = document.getElementById('admin-link');
-                    adminLink.style.display = 'inline';
+                    adminLink.style.cssText = 
+                        'display:inline-flex; align-items:center;';
                     adminLink.href = '/admin-dashboard/';
                 }
             } catch(e) {}
         }
 
         async function logout() {
-    const refresh = localStorage.getItem('refresh_token');
-    await apiFetch('/auth/logout/', 'POST', { refresh });
-    localStorage.removeItem('access_token');
-    localStorage.removeItem('refresh_token');
-    window.location.href = '/';
-}
+            const refresh = localStorage.getItem('refresh_token');
+            await apiFetch('/auth/logout/', 'POST', { refresh });
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('refresh_token');
+            window.location.href = '/';
+        }
     </script>
 
 </body>

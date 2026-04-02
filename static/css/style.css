@@ -9,7 +9,6 @@ body {
     background: #f8f9fa;
     color: #333;
 }
-
 /* ── Navbar ── */
 .navbar {
     display: flex;
@@ -28,12 +27,14 @@ body {
     font-weight: 700;
     color: #6c63ff;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .nav-links {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1rem;
+    white-space: nowrap;
 }
 
 .nav-links a {
@@ -41,11 +42,12 @@ body {
     color: #555;
     font-weight: 500;
     transition: color 0.2s;
+    white-space: nowrap;
+    line-height: 1;
 }
 
 .nav-links a:hover { color: #6c63ff; }
 
-/* ── Buttons ── */
 .btn-primary {
     background: #6c63ff;
     color: white !important;
@@ -186,4 +188,34 @@ body {
     color: #888;
     border-top: 1px solid #eee;
     margin-top: 4rem;
+}
+/* Category Pills */
+.category-pill {
+    background: white;
+    border: 2px solid #e0e0e0;
+    color: #555;
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.category-pill:hover {
+    border-color: #6c63ff;
+    color: #6c63ff;
+    transform: translateY(-2px);
+}
+
+/* Skeleton loading */
+.skeleton {
+    height: 320px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
 }

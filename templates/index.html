@@ -2,81 +2,343 @@
 
 {% block content %}
 
-<section class="hero">
-    <h1>Learn New Skills <span style="color:#6c63ff">Online</span></h1>
-    <p>Discover short courses and workshops designed to help you grow faster.</p>
-    <div style="display:flex; gap:1rem; justify-content:center;">
-        <a href="/courses/" class="btn-primary" style="font-size:1.1rem; padding:0.8rem 2rem;">
-            Browse Courses
-        </a>
-        <a href="/register/" class="btn-outline" style="font-size:1.1rem; padding:0.8rem 2rem;">
-            Get Started
-        </a>
+
+<section class="hero" style="padding:0; background:linear-gradient(135deg, #6c63ff15, #f8f9fa); overflow:hidden;">
+    <div style="max-width:1100px; margin:0 auto; padding:4rem 2rem;
+                display:grid; grid-template-columns:1fr 1fr; 
+                gap:3rem; align-items:center;">
+        
+        <div style="text-align:left;">
+            <div style="display:inline-block; background:#6c63ff20; color:#6c63ff; 
+                        padding:0.4rem 1rem; border-radius:20px; font-weight:600; 
+                        margin-bottom:1rem; font-size:0.9rem;">
+                🎓 100+ Students Already Learning
+            </div>
+            <h1 style="font-size:3rem; line-height:1.2; margin-bottom:1rem;">
+                Learn New Skills <br>
+                <span style="color:#6c63ff">Online, Your Way</span>
+            </h1>
+            <p style="color:#666; font-size:1.1rem; line-height:1.7; margin-bottom:2rem;">
+                Discover short courses and workshops designed by industry experts. 
+                Learn at your own pace, on any device, anytime.
+            </p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                <a href="/courses/" class="btn-primary" 
+                   style="font-size:1.1rem; padding:0.8rem 2rem;">
+                    Browse Courses →
+                </a>
+                <a href="/register/" class="btn-outline" 
+                   style="font-size:1.1rem; padding:0.8rem 2rem;">
+                    Join for Free
+                </a>
+            </div>
+
+            <div style="display:flex; gap:2rem; margin-top:2rem;">
+                <div>
+                    <div style="font-size:1.5rem; font-weight:800; color:#6c63ff;">50+</div>
+                    <div style="color:#888; font-size:0.85rem;">Courses</div>
+                </div>
+                <div style="border-left:2px solid #eee; padding-left:2rem;">
+                    <div style="font-size:1.5rem; font-weight:800; color:#6c63ff;">1,200+</div>
+                    <div style="color:#888; font-size:0.85rem;">Students</div>
+                </div>
+                <div style="border-left:2px solid #eee; padding-left:2rem;">
+                    <div style="font-size:1.5rem; font-weight:800; color:#6c63ff;">95%</div>
+                    <div style="color:#888; font-size:0.85rem;">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="position:relative; height:450px;">
+            
+            <img 
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&h=350&fit=crop" 
+                alt="Students learning"
+                style="width:75%; height:320px; object-fit:cover; 
+                       border-radius:20px; position:absolute; 
+                       top:0; right:0;
+                       box-shadow:0 20px 60px rgba(108,99,255,0.2);"
+            >
+
+            <img 
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300&h=200&fit=crop" 
+                alt="Online learning"
+                style="width:55%; height:180px; object-fit:cover; 
+                       border-radius:16px; position:absolute; 
+                       bottom:0; left:0;
+                       box-shadow:0 15px 40px rgba(0,0,0,0.15);
+                       border:4px solid white;"
+            >
+
+            <div style="position:absolute; top:20px; left:0;
+                        background:white; border-radius:12px; padding:0.8rem 1rem;
+                        box-shadow:0 8px 25px rgba(0,0,0,0.12);
+                        display:flex; align-items:center; gap:0.8rem;">
+                <div style="font-size:1.5rem;">🎓</div>
+                <div>
+                    <div style="font-weight:700; font-size:0.9rem;">New Enrollment</div>
+                    <div style="color:#888; font-size:0.75rem;">Priya joined Python Course</div>
+                </div>
+            </div>
+
+            <div style="position:absolute; bottom:30px; right:0;
+                        background:white; border-radius:12px; padding:0.8rem 1rem;
+                        box-shadow:0 8px 25px rgba(0,0,0,0.12);
+                        text-align:center;">
+                <div style="font-size:1.3rem; color:#f1c40f;">★★★★★</div>
+                <div style="font-weight:700; font-size:0.9rem;">4.9/5 Rating</div>
+                <div style="color:#888; font-size:0.75rem;">From 500+ reviews</div>
+            </div>
+
+        </div>
     </div>
 </section>
 
-<section style="padding:4rem 2rem; text-align:center;">
-    <h2 style="font-size:2rem; margin-bottom:0.5rem;">Why SkillNest?</h2>
-    <p style="color:#888; margin-bottom:3rem;">Everything you need to level up your skills</p>
+<!-- Categories Section -->
+<section style="padding:4rem 2rem; background:#f8f9fa;">
+    <h2 style="text-align:center; font-size:2rem; margin-bottom:0.5rem;">
+        Browse by Category
+    </h2>
+    <p style="text-align:center; color:#888; margin-bottom:2rem;">
+        Find the perfect course for your goals
+    </p>
+    <div style="display:flex; gap:1rem; justify-content:center; 
+                flex-wrap:wrap; max-width:800px; margin:0 auto;">
+        <a href="/courses/" class="category-pill">💻 Programming</a>
+        <a href="/courses/" class="category-pill">📊 Data Science</a>
+        <a href="/courses/" class="category-pill">🎨 UI/UX Design</a>
+        <a href="/courses/" class="category-pill">📱 Mobile Dev</a>
+        <a href="/courses/" class="category-pill">☁️ Cloud & DevOps</a>
+        <a href="/courses/" class="category-pill">🔒 Cybersecurity</a>
+    </div>
+</section>
 
+<!-- Featured Courses -->
+<section style="padding:4rem 2rem;">
+    <h2 style="text-align:center; font-size:2rem; margin-bottom:0.5rem;">
+        Featured Courses
+    </h2>
+    <p style="text-align:center; color:#888; margin-bottom:2rem;">
+        Handpicked courses to get you started
+    </p>
+    <div class="grid" id="featured-courses" style="max-width:1100px; margin:0 auto;">
+        <!-- Loading skeleton -->
+        <div class="card skeleton"></div>
+        <div class="card skeleton"></div>
+        <div class="card skeleton"></div>
+    </div>
+    <div style="text-align:center; margin-top:2rem;">
+        <a href="/courses/" class="btn-primary">View All Courses</a>
+    </div>
+</section>
+
+<!-- Why SkillNest -->
+<section style="padding:4rem 2rem; background:white;">
+    <h2 style="text-align:center; font-size:2rem; margin-bottom:0.5rem;">
+        Why SkillNest?
+    </h2>
+    <p style="text-align:center; color:#888; margin-bottom:3rem;">
+        Everything you need to level up your skills
+    </p>
     <div class="grid" style="max-width:900px; margin:0 auto;">
         <div class="card" style="text-align:center;">
             <div style="font-size:2.5rem; margin-bottom:1rem;">🎯</div>
             <h3>Focused Learning</h3>
-            <p style="color:#888; margin-top:0.5rem;">Short, practical courses that respect your time.</p>
+            <p style="color:#888; margin-top:0.5rem;">
+                Short, practical courses that respect your time and deliver real results.
+            </p>
         </div>
         <div class="card" style="text-align:center;">
             <div style="font-size:2.5rem; margin-bottom:1rem;">🏆</div>
             <h3>Expert Instructors</h3>
-            <p style="color:#888; margin-top:0.5rem;">Learn from industry professionals.</p>
+            <p style="color:#888; margin-top:0.5rem;">
+                Learn from industry professionals with real world experience.
+            </p>
+        </div>
+        <div class="card" style="text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🔒</div>
+            <h3>Secure Platform</h3>
+            <p style="color:#888; margin-top:0.5rem;">
+                Your account is protected with advanced security features.
+            </p>
         </div>
         <div class="card" style="text-align:center;">
             <div style="font-size:2.5rem; margin-bottom:1rem;">📱</div>
             <h3>Learn Anywhere</h3>
-            <p style="color:#888; margin-top:0.5rem;">Access your courses from any device.</p>
+            <p style="color:#888; margin-top:0.5rem;">
+                Access your courses from any device, anytime, anywhere.
+            </p>
+        </div>
+        <div class="card" style="text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">⚡</div>
+            <h3>Instant Access</h3>
+            <p style="color:#888; margin-top:0.5rem;">
+                Enroll and start learning immediately, no waiting required.
+            </p>
+        </div>
+        <div class="card" style="text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🤝</div>
+            <h3>Community Support</h3>
+            <p style="color:#888; margin-top:0.5rem;">
+                Join a community of learners and get help when you need it.
+            </p>
         </div>
     </div>
 </section>
 
-<section style="padding:2rem 2rem 4rem;">
-    <h2 style="text-align:center; font-size:2rem; margin-bottom:0.5rem;">Featured Courses</h2>
-    <p style="text-align:center; color:#888; margin-bottom:2rem;">Handpicked courses to get you started</p>
-
-    <div class="grid" id="featured-courses">
-        <p style="text-align:center; color:#888;">Loading courses...</p>
+<!-- Testimonials -->
+<section style="padding:4rem 2rem; background:#f8f9fa;">
+    <h2 style="text-align:center; font-size:2rem; margin-bottom:0.5rem;">
+        What Students Say
+    </h2>
+    <p style="text-align:center; color:#888; margin-bottom:3rem;">
+        Real reviews from real students
+    </p>
+    <div class="grid" style="max-width:900px; margin:0 auto;">
+        <div class="card">
+            <div style="color:#f1c40f; font-size:1.2rem; margin-bottom:0.8rem;">
+                ★★★★★
+            </div>
+            <p style="color:#555; font-style:italic; margin-bottom:1rem;">
+                "SkillNest helped me land my first dev job in just 3 months. 
+                The courses are practical and straight to the point."
+            </p>
+            <div style="display:flex; align-items:center; gap:0.8rem;">
+                <div style="width:40px; height:40px; border-radius:50%; 
+                            background:#6c63ff; color:white; display:flex; 
+                            align-items:center; justify-content:center; font-weight:700;">
+                    A
+                </div>
+                <div>
+                    <div style="font-weight:600;">Arjun Mehta</div>
+                    <div style="color:#888; font-size:0.85rem;">Frontend Developer</div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div style="color:#f1c40f; font-size:1.2rem; margin-bottom:0.8rem;">
+                ★★★★★
+            </div>
+            <p style="color:#555; font-style:italic; margin-bottom:1rem;">
+                "The Data Science course was exactly what I needed. 
+                Clear explanations and great projects to build my portfolio."
+            </p>
+            <div style="display:flex; align-items:center; gap:0.8rem;">
+                <div style="width:40px; height:40px; border-radius:50%; 
+                            background:#e74c3c; color:white; display:flex; 
+                            align-items:center; justify-content:center; font-weight:700;">
+                    P
+                </div>
+                <div>
+                    <div style="font-weight:600;">Priya Sharma</div>
+                    <div style="color:#888; font-size:0.85rem;">Data Analyst</div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div style="color:#f1c40f; font-size:1.2rem; margin-bottom:0.8rem;">
+                ★★★★☆
+            </div>
+            <p style="color:#555; font-style:italic; margin-bottom:1rem;">
+                "Amazing platform with top quality content. 
+                I especially loved the security features — feels very professional."
+            </p>
+            <div style="display:flex; align-items:center; gap:0.8rem;">
+                <div style="width:40px; height:40px; border-radius:50%; 
+                            background:#2ecc71; color:white; display:flex; 
+                            align-items:center; justify-content:center; font-weight:700;">
+                    R
+                </div>
+                <div>
+                    <div style="font-weight:600;">Rahul Verma</div>
+                    <div style="color:#888; font-size:0.85rem;">Full Stack Developer</div>
+                </div>
+            </div>
+        </div>
     </div>
+</section>
 
-    <div style="text-align:center; margin-top:2rem;">
-        <a href="/courses/" class="btn-primary">View All Courses</a>
-    </div>
+<!-- CTA Section -->
+<section style="padding:5rem 2rem; background:linear-gradient(135deg, #6c63ff, #574fd6); 
+                text-align:center; color:white;">
+    <h2 style="font-size:2.5rem; margin-bottom:1rem;">
+        Ready to Start Learning?
+    </h2>
+    <p style="font-size:1.1rem; opacity:0.9; margin-bottom:2rem;">
+        Join thousands of students already learning on SkillNest
+    </p>
+    <a href="/register/" 
+       style="background:white; color:#6c63ff; padding:1rem 2.5rem; 
+              border-radius:8px; font-weight:700; font-size:1.1rem; 
+              text-decoration:none; transition:transform 0.2s; display:inline-block;">
+        Get Started for Free →
+    </a>
 </section>
 
 {% endblock %}
 
 {% block scripts %}
 <script>
+    // Course images from Unsplash (free, no API key needed)
+    const courseImages = {
+        'python': 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=200&fit=crop',
+        'web': 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=400&h=200&fit=crop',
+        'data': 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=200&fit=crop',
+        'design': 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=200&fit=crop',
+        'mobile': 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=200&fit=crop',
+        'default': 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&h=200&fit=crop'
+    };
+
+    function getCourseImage(title) {
+        const t = title.toLowerCase();
+        if (t.includes('python') || t.includes('programming')) return courseImages.python;
+        if (t.includes('web') || t.includes('html') || t.includes('css')) return courseImages.web;
+        if (t.includes('data') || t.includes('science')) return courseImages.data;
+        if (t.includes('design') || t.includes('ui') || t.includes('ux')) return courseImages.design;
+        if (t.includes('mobile') || t.includes('android') || t.includes('ios')) return courseImages.mobile;
+        return courseImages.default;
+    }
+
     async function loadFeaturedCourses() {
         const response = await apiFetch('/courses/');
         const courses = await response.json();
-
         const container = document.getElementById('featured-courses');
 
         if (courses.length === 0) {
-            container.innerHTML = '<p style="text-align:center; color:#888;">No courses yet. Check back soon!</p>';
+            container.innerHTML = `
+                <p style="text-align:center; color:#888; grid-column:1/-1;">
+                    No courses yet. Check back soon!
+                </p>`;
             return;
         }
 
         container.innerHTML = courses.slice(0, 3).map(course => `
-            <div class="card">
-                <div style="font-size:2rem; margin-bottom:0.8rem;">📚</div>
-                <h3>${course.title}</h3>
-                <p style="color:#888; margin:0.5rem 0;">${course.instructor}</p>
-                <p style="color:#555; font-size:0.9rem; margin-bottom:1rem;">
-                    ${course.description.substring(0, 100)}...
-                </p>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-weight:700; color:#6c63ff;">₹${course.price}</span>
-                    <a href="/courses/${course.id}/" class="btn-primary">View Course</a>
+            <div class="card" style="padding:0; overflow:hidden;">
+                <img 
+                    src="${getCourseImage(course.title)}" 
+                    alt="${course.title}"
+                    style="width:100%; height:180px; object-fit:cover;"
+                    onerror="this.src='${courseImages.default}'"
+                >
+                <div style="padding:1.5rem;">
+                    <h3 style="margin-bottom:0.5rem;">${course.title}</h3>
+                    <p style="color:#888; font-size:0.9rem; margin-bottom:0.3rem;">
+                        👨‍🏫 ${course.instructor}
+                    </p>
+                    <p style="color:#888; font-size:0.9rem; margin-bottom:0.8rem;">
+                        ⏱ ${course.duration}
+                    </p>
+                    <p style="color:#555; font-size:0.9rem; margin-bottom:1rem;">
+                        ${course.description.substring(0, 90)}...
+                    </p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-weight:700; color:#6c63ff; font-size:1.1rem;">
+                            ₹${course.price}
+                        </span>
+                        <a href="/courses/${course.id}/" class="btn-primary">
+                            View Course
+                        </a>
+                    </div>
                 </div>
             </div>
         `).join('');

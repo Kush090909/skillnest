@@ -23,62 +23,58 @@ class CustomTokenObtainPairView(TokenObtainPairView):
     def post(self, request, *args, **kwargs):
         username = request.data.get('username')
 
-        # Check if user exists and is locked
+        # Check if user exists FIRST
         try:
             user = User.objects.get(username=username)
-
-            if user.is_locked():
-                remaining = (user.locked_until - timezone.now()).seconds // 60
-                return Response(
-                    {"error": f"Account locked. Try again in {remaining} minutes."},
-                    status=status.HTTP_403_FORBIDDEN
-                )
         except User.DoesNotExist:
-            pass
+            return Response(
+                {"error": "No account found with this username."},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
+        # Check if account is locked
+        if user.is_locked():
+            remaining = (user.locked_until - timezone.now()).seconds // 60
+            return Response(
+                {"error": f"Account locked. Try again in {remaining} minutes."},
+                status=status.HTTP_403_FORBIDDEN
+            )
 
         # Attempt login
         response = super().post(request, *args, **kwargs)
 
         if response.status_code == 200:
-            # Login successful — reset failed attempts
-            try:
-                user = User.objects.get(username=username)
-                user.failed_login_attempts = 0
-                user.locked_until = None
+            # Success — reset failed attempts and save session token
+            user.failed_login_attempts = 0
+            user.locked_until = None
+            user.active_session_token = response.data.get('access')
+            user.save()
 
-                # Save session token for single session enforcement
-                user.active_session_token = response.data.get('access')
-                user.save()
-            except User.DoesNotExist:
-                pass
         else:
-            try:
-                user = User.objects.get(username=username)
-                user.failed_login_attempts += 1
+            # Failed — increment counter
+            user.failed_login_attempts += 1
 
-                if user.failed_login_attempts >= 5:
-                    user.locked_until = timezone.now() + timedelta(minutes=15)
-                    user.save()
-                    return Response(
-                        {"error": "Too many failed attempts. Account locked for 15 minutes."},
-                        status=status.HTTP_403_FORBIDDEN
-                    )
+            if user.failed_login_attempts >= 5:
+                user.locked_until = timezone.now() + timedelta(minutes=15)
+                user.failed_login_attempts = 0
                 user.save()
-
-                remaining = 5 - user.failed_login_attempts
                 return Response(
-                    {"error": f"Invalid credentials. {remaining} attempts remaining."},
-                    status=status.HTTP_401_UNAUTHORIZED
+                    {"error": "Too many failed attempts. Account locked for 15 minutes."},
+                    status=status.HTTP_403_FORBIDDEN
                 )
-            except User.DoesNotExist:
-                pass
+
+            user.save()
+            remaining = 5 - user.failed_login_attempts
+            return Response(
+                {"error": f"Wrong password. {remaining} attempts remaining before lockout."},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
 
         return response
 
 
 @api_view(['POST'])
 def logout_user(request):
-   
     try:
         refresh_token = request.data.get('refresh')
         token = RefreshToken(refresh_token)
