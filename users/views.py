@@ -23,7 +23,6 @@ class CustomTokenObtainPairView(TokenObtainPairView):
     def post(self, request, *args, **kwargs):
         username = request.data.get('username')
 
-        # Check if user exists FIRST
         try:
             user = User.objects.get(username=username)
         except User.DoesNotExist:
@@ -32,7 +31,6 @@ class CustomTokenObtainPairView(TokenObtainPairView):
                 status=status.HTTP_401_UNAUTHORIZED
             )
 
-        # Check if account is locked
         if user.is_locked():
             remaining = (user.locked_until - timezone.now()).seconds // 60
             return Response(
@@ -40,20 +38,15 @@ class CustomTokenObtainPairView(TokenObtainPairView):
                 status=status.HTTP_403_FORBIDDEN
             )
 
-        # Attempt login
         response = super().post(request, *args, **kwargs)
 
         if response.status_code == 200:
-            # Success — reset failed attempts and save session token
             user.failed_login_attempts = 0
             user.locked_until = None
             user.active_session_token = response.data.get('access')
             user.save()
-
         else:
-            # Failed — increment counter
             user.failed_login_attempts += 1
-
             if user.failed_login_attempts >= 5:
                 user.locked_until = timezone.now() + timedelta(minutes=15)
                 user.failed_login_attempts = 0
@@ -62,7 +55,6 @@ class CustomTokenObtainPairView(TokenObtainPairView):
                     {"error": "Too many failed attempts. Account locked for 15 minutes."},
                     status=status.HTTP_403_FORBIDDEN
                 )
-
             user.save()
             remaining = 5 - user.failed_login_attempts
             return Response(
@@ -79,11 +71,9 @@ def logout_user(request):
         refresh_token = request.data.get('refresh')
         token = RefreshToken(refresh_token)
         token.blacklist()
-
         if request.user.is_authenticated:
             request.user.active_session_token = None
             request.user.save()
-
         return Response({"message": "Logged out successfully"})
     except Exception:
         return Response({"error": "Invalid token"}, status=400)

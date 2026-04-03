@@ -2,7 +2,7 @@
 
 {% block content %}
 
-<div style="max-width:800px; margin:3rem auto; padding:0 2rem;">
+<div style="max-width:900px; margin:3rem auto; padding:0 2rem;">
     <div id="course-detail">
         <p style="text-align:center; color:#888;">Loading...</p>
     </div>
@@ -14,34 +14,162 @@
 <script>
     const courseId = "{{ course_id }}";
 
+    const defaultImages = {
+        'python': 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800&h=400&fit=crop',
+        'web': 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&h=400&fit=crop',
+        'data': 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop',
+        'design': 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=400&fit=crop',
+        'mobile': 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=400&fit=crop',
+        'machine': 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=400&fit=crop',
+        'cyber': 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=400&fit=crop',
+        'cloud': 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&h=400&fit=crop',
+        'marketing': 'https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=800&h=400&fit=crop',
+        'default': 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&h=400&fit=crop'
+    };
+
+    function getCourseImage(course) {
+        if (course.image_url) return course.image_url;
+        const t = course.title.toLowerCase();
+        if (t.includes('python')) return defaultImages.python;
+        if (t.includes('web')) return defaultImages.web;
+        if (t.includes('data')) return defaultImages.data;
+        if (t.includes('design') || t.includes('figma')) return defaultImages.design;
+        if (t.includes('mobile')) return defaultImages.mobile;
+        if (t.includes('machine') || t.includes('ml')) return defaultImages.machine;
+        if (t.includes('cyber') || t.includes('security')) return defaultImages.cyber;
+        if (t.includes('cloud') || t.includes('aws')) return defaultImages.cloud;
+        if (t.includes('marketing')) return defaultImages.marketing;
+        return defaultImages.default;
+    }
+
     async function loadCourseDetail() {
         const response = await apiFetch(`/courses/${courseId}/`);
         const course = await response.json();
         const token = localStorage.getItem('access_token');
 
         document.getElementById('course-detail').innerHTML = `
-            <a href="/courses/" style="color:#6c63ff; text-decoration:none;">← Back to Courses</a>
-            <div class="card" style="margin-top:1.5rem;">
-                <div style="font-size:3rem; margin-bottom:1rem;">📚</div>
-                <h1 style="font-size:2rem; margin-bottom:0.5rem;">${course.title}</h1>
-                <p style="color:#888; margin-bottom:0.3rem;">👨‍🏫 ${course.instructor}</p>
-                <p style="color:#888; margin-bottom:1.5rem;">⏱ ${course.duration}</p>
-                <p style="color:#555; line-height:1.7; margin-bottom:1.5rem;">${course.description}</p>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:1.5rem; font-weight:700; color:#6c63ff;">₹${course.price}</span>
-                    ${token ? 
-                        `<button class="btn-primary" onclick="enrollCourse(${course.id})" 
-                            style="font-size:1rem; padding:0.8rem 2rem;">
-                            Enroll Now
-                        </button>` 
-                        : 
-                        `<a href="/login/" class="btn-primary" 
-                            style="font-size:1rem; padding:0.8rem 2rem;">
-                            Login to Enroll
-                        </a>`
-                    }
+            <a href="/courses/" 
+               style="color:#6c63ff; text-decoration:none; font-weight:500;
+                      display:inline-flex; align-items:center; gap:0.4rem; margin-bottom:1.5rem;">
+                ← Back to Courses
+            </a>
+
+            <!-- Course Hero Image -->
+            <div style="border-radius:20px; overflow:hidden; margin-bottom:2rem;
+                        box-shadow:0 10px 40px rgba(0,0,0,0.1);">
+                <img 
+                    src="${getCourseImage(course)}"
+                    alt="${course.title}"
+                    style="width:100%; height:350px; object-fit:cover;"
+                    onerror="this.src='${defaultImages.default}'"
+                >
+            </div>
+
+            <!-- Course Info -->
+            <div style="display:grid; grid-template-columns:2fr 1fr; gap:2rem;">
+                
+                <!-- Left: Details -->
+                <div>
+                    <h1 style="font-size:2rem; margin-bottom:1rem;">${course.title}</h1>
+                    
+                    <div style="display:flex; gap:1.5rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+                        <span style="display:flex; align-items:center; gap:0.4rem; color:#666;">
+                            👨‍🏫 <strong>${course.instructor}</strong>
+                        </span>
+                        <span style="display:flex; align-items:center; gap:0.4rem; color:#666;">
+                            ⏱ <strong>${course.duration}</strong>
+                        </span>
+                        <span style="display:flex; align-items:center; gap:0.4rem; color:#666;">
+                            📅 Added ${new Date(course.created_at).toLocaleDateString()}
+                        </span>
+                    </div>
+
+                    <h3 style="margin-bottom:0.8rem;">About this course</h3>
+                    <p style="color:#555; line-height:1.8; font-size:1.05rem;">
+                        ${course.description}
+                    </p>
+
+                    <!-- What you'll learn -->
+                    <div style="margin-top:2rem; background:#f8f9fa; 
+                                border-radius:12px; padding:1.5rem;">
+                        <h3 style="margin-bottom:1rem;">What you'll learn</h3>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
+                            <div style="display:flex; gap:0.5rem; align-items:flex-start;">
+                                <span style="color:#6c63ff; font-weight:700;">✓</span>
+                                <span style="color:#555;">Industry-relevant skills</span>
+                            </div>
+                            <div style="display:flex; gap:0.5rem; align-items:flex-start;">
+                                <span style="color:#6c63ff; font-weight:700;">✓</span>
+                                <span style="color:#555;">Hands-on projects</span>
+                            </div>
+                            <div style="display:flex; gap:0.5rem; align-items:flex-start;">
+                                <span style="color:#6c63ff; font-weight:700;">✓</span>
+                                <span style="color:#555;">Certificate of completion</span>
+                            </div>
+                            <div style="display:flex; gap:0.5rem; align-items:flex-start;">
+                                <span style="color:#6c63ff; font-weight:700;">✓</span>
+                                <span style="color:#555;">Lifetime access</span>
+                            </div>
+                            <div style="display:flex; gap:0.5rem; align-items:flex-start;">
+                                <span style="color:#6c63ff; font-weight:700;">✓</span>
+                                <span style="color:#555;">Expert instructor support</span>
+                            </div>
+                            <div style="display:flex; gap:0.5rem; align-items:flex-start;">
+                                <span style="color:#6c63ff; font-weight:700;">✓</span>
+                                <span style="color:#555;">Community access</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <p id="enroll-msg" style="margin-top:1rem; text-align:center;"></p>
+
+                <!-- Right: Enroll Card -->
+                <div>
+                    <div class="card" style="position:sticky; top:100px; text-align:center;">
+                        <img 
+                            src="${getCourseImage(course)}"
+                            alt="${course.title}"
+                            style="width:100%; height:140px; object-fit:cover; 
+                                   border-radius:8px; margin-bottom:1rem;"
+                        >
+                        <div style="font-size:2rem; font-weight:800; 
+                                    color:#6c63ff; margin-bottom:0.5rem;">
+                            ₹${course.price}
+                        </div>
+                        <p style="color:#888; font-size:0.85rem; margin-bottom:1.5rem;">
+                            One-time payment • Lifetime access
+                        </p>
+
+                        ${token ?
+                            `<button class="btn-primary" onclick="enrollCourse(${course.id})"
+                                style="width:100%; font-size:1rem; padding:0.9rem;">
+                                🚀 Enroll Now
+                            </button>`
+                            :
+                            `<a href="/login/" class="btn-primary"
+                                style="width:100%; font-size:1rem; padding:0.9rem; 
+                                       display:block; text-align:center;">
+                                Login to Enroll
+                            </a>`
+                        }
+
+                        <p id="enroll-msg" style="margin-top:1rem; font-size:0.9rem;"></p>
+
+                        <div style="margin-top:1.5rem; text-align:left;">
+                            <div style="display:flex; gap:0.5rem; 
+                                        align-items:center; margin-bottom:0.5rem; color:#666;">
+                                <span>⏱</span> <span>${course.duration}</span>
+                            </div>
+                            <div style="display:flex; gap:0.5rem; 
+                                        align-items:center; margin-bottom:0.5rem; color:#666;">
+                                <span>📱</span> <span>Access on all devices</span>
+                            </div>
+                            <div style="display:flex; gap:0.5rem; 
+                                        align-items:center; color:#666;">
+                                <span>🏆</span> <span>Certificate included</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         `;
     }
@@ -53,10 +181,10 @@
 
         if (response.ok) {
             msg.style.color = 'green';
-            msg.textContent = '✅ Enrolled successfully! Go to dashboard to see your courses.';
+            msg.textContent = '✅ Enrolled! Check your dashboard.';
         } else {
             msg.style.color = 'red';
-            msg.textContent = data.error || 'Already enrolled in this course.';
+            msg.textContent = data.error || '❌ Already enrolled in this course.';
         }
     }
 
