@@ -1,4 +1,7 @@
-const API = 'http://127.0.0.1:8000/api';
+// Auto-detect if we're on local or live
+const API = window.location.hostname === '127.0.0.1' 
+    ? 'http://127.0.0.1:8000/api'
+    : 'https://skillnest-o9xw.onrender.com/api';
 
 function getToken() {
     return localStorage.getItem('access_token');
